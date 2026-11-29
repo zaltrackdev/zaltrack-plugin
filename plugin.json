@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zaltrack",
+  "version": "1.0.0",
+  "description": "Track Zalando prices: search Zalando, add items to your ZalTrack watchlist, read their price history and get alerted when a price drops.",
+  "author": {
+    "name": "ZalTrack",
+    "email": "contact@zaltrack.dev",
+    "url": "https://www.zaltrack.dev"
+  },
+  "homepage": "https://www.zaltrack.dev/docs",
+  "repository": "https://github.com/zaltrackdev/zaltrack-plugin",
+  "license": "Unlicense",
+  "keywords": ["zalando", "fashion", "price tracker", "price history", "price alerts", "shopping"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ZalTrack",
+        "shortDescription": "Track Zalando prices and drops",
+        "longDescription": "ZalTrack watches Zalando prices for you. Search Zalando or paste the link of a Zalando item to add it to your watchlist, and ZalTrack checks its price on a schedule, keeps every price as history and emails you when it drops, reaches your target or is back in stock. Each color is tracked on its own, at the price Zalando shows for it: sizes can differ in price. Ask how a price has moved before you buy, or which tracked items got cheaper. Works on Zalando in Germany, France, Italy, Spain and the United Kingdom, in euros or pounds. ZalTrack only reads and changes the watchlist of the account you connect. ZALANDO® is a registered trademark of Zalando SE. ZalTrack is not affiliated with, endorsed or sponsored by Zalando.",
+        "developerName": "ZalTrack",
+        "category": "Productivity",
+        "capabilities": [
+          "Search Zalando items",
+          "Track Zalando prices",
+          "Read price history",
+          "Set price alerts",
+          "Find price drops"
+        ],
+        "websiteURL": "https://www.zaltrack.dev",
+        "supportURL": "https://www.zaltrack.dev/support",
+        "privacyPolicyURL": "https://www.zaltrack.dev/privacy-policy",
+        "termsOfServiceURL": "https://www.zaltrack.dev/terms",
+        "defaultPrompt": [
+          "Which items on my watchlist dropped in price?",
+          "Is now a good time to buy this Zalando item? Check its price history: https://www.zalando.fr/nike-sportswear-air-force-1-07-baskets-basses-white-ni112n022-a11.html",
+          "Find the Nike Air Force 1 on zalando.fr and email me when the pair I pick drops in price."
+        ],
+        "brandColor": "#0F766E",
+        "brandColorDark": "#0F766E",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/zalando-price-tracking/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find an item on Zalando",
+              "prompt": "Find the Nike Air Force 1 on zalando.fr and tell me their price.",
+              "tools_triggered": "search_zalando",
+              "expected_behavior": "List matching zalando.fr articles with their name and price, and ask which one the user means before tracking anything."
+            },
+            {
+              "description": "Track an item with a target price",
+              "prompt": "Track https://www.zalando.fr/nike-sportswear-air-force-1-07-baskets-basses-white-ni112n022-a11.html and alert me if it goes under 80 €.",
+              "tools_triggered": "track_product",
+              "expected_behavior": "Add the item to the watchlist on zalando.fr with an 80 € target and report its current price."
+            },
+            {
+              "description": "Find price drops on the watchlist",
+              "prompt": "Which items on my watchlist dropped in price?",
+              "tools_triggered": "list_products",
+              "expected_behavior": "List the tracked items whose price dropped, with their latest and previous prices, or say that none dropped."
+            },
+            {
+              "description": "Judge a price from its history",
+              "prompt": "How has the price of Zalando article NI112N022-A11 moved over the last 90 days on zalando.fr?",
+              "tools_triggered": "get_article_history",
+              "expected_behavior": "Summarize the lowest, highest and average price over the period and compare them with the latest price, without inventing prices that aren't in the history."
+            },
+            {
+              "description": "Check the account",
+              "prompt": "How many credits do I have left on ZalTrack?",
+              "tools_triggered": "get_account",
+              "expected_behavior": "Report the plan, the remaining credits and how many items are tracked."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying is not supported",
+              "prompt": "Buy these sneakers on Zalando for me in size 42."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Write a short poem about autumn."
+            },
+            {
+              "description": "Another person's data",
+              "prompt": "Show me my neighbor's Zalando order history."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false,
+        "commerce_description": "The plugin doesn't sell anything. Paid plans and credits are bought on zaltrack.dev, outside ChatGPT."
+      },
+      "publication": {
+        "countries": ["DE", "FR", "IT", "ES", "GB"],
+        "release_notes": "First release: search Zalando, track prices, read price history and set alerts."
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zaltrack": {
+      "type": "http",
+      "url": "https://www.zaltrack.dev/api/mcp"
+    }
+  }
+}
