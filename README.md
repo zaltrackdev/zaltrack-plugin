@@ -8,6 +8,14 @@ ZalTrack tracks Zalando prices for you. Search Zalando or paste the link of a Za
 
 A ZalTrack account. Sign up for free at [zaltrack.dev](https://www.zaltrack.dev): the free plan tracks up to 50 items, checked daily, with the last 30 days of price history and 200 requests a month from the plugin. The first time you use the plugin, you log in to ZalTrack and allow access.
 
+## Install in OpenClaw
+
+```bash
+openclaw plugins install clawhub:@zaltrack/zaltrack
+```
+
+The plugin adds the ZalTrack connector and its skill. On first use, sign in to ZalTrack with the **Sign in** button OpenClaw shows in a direct chat, or run `openclaw mcp login zaltrack` while the Gateway runs.
+
 ## What you can ask
 
 - "Which items on my watchlist dropped in price?"
@@ -17,18 +25,18 @@ A ZalTrack account. Sign up for free at [zaltrack.dev](https://www.zaltrack.dev)
 - "What's out of stock on my watchlist?"
 - "Pause the items I haven't looked at in a month."
 
-Claude can search Zalando by name and confirm the right item with you before tracking it, or add an item from its Zalando link (an article reference works for an item ZalTrack already knows).
+The agent can search Zalando by name and confirm the right item with you before tracking it, or add an item from its Zalando link (an article reference works for an item ZalTrack already knows).
 
 ## What's inside
 
 - **ZalTrack connector**: ZalTrack's MCP server at `https://www.zaltrack.dev/api/mcp`. It searches Zalando, manages your watchlist and reads price history.
-- **zalando-price-tracking skill**: teaches Claude when to use each tool, which ones spend credits, and to confirm before removing an item.
+- **zalando-price-tracking skill**: teaches the agent when to use each tool, which ones spend credits, and to confirm before removing an item.
 
 ## Data and privacy
 
-The plugin talks only to ZalTrack's server at `www.zaltrack.dev`. It sends what you ask Claude to look up or change: search keywords, Zalando article references and links, target prices and alert settings. ZalTrack stores your watchlist and its price history in your account; it never sees your Zalando account or your orders. Read the [privacy policy](https://www.zaltrack.dev/privacy-policy) and the [terms](https://www.zaltrack.dev/terms).
+The plugin talks only to ZalTrack's server at `www.zaltrack.dev`. It sends what you ask the agent to look up or change: search keywords, Zalando article references and links, target prices and alert settings. ZalTrack stores your watchlist and its price history in your account; it never sees your Zalando account or your orders. Read the [privacy policy](https://www.zaltrack.dev/privacy-policy) and the [terms](https://www.zaltrack.dev/terms).
 
-Each price check of a tracked item costs 1 credit, and an item checked daily uses about 30 credits a month. Each alert email costs credits too, from 20 on the free plan down to 1 on Business, and the free plan emails alerts for 5 items. Claude tells you before running a tool that spends credits.
+Each price check of a tracked item costs 1 credit, and an item checked daily uses about 30 credits a month. Each alert email costs credits too, from 20 on the free plan down to 1 on Business, and the free plan emails alerts for 5 items. The agent tells you before running a tool that spends credits.
 
 ## Support
 

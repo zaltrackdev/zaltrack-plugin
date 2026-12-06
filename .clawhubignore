@@ -1,0 +1,7 @@
+# Files left out of the ClawHub upload.
+# The root plugin.json and mcp.json hold the other store listing; OpenClaw uses the bundle manifest and .mcp.json.
+/plugin.json
+/mcp.json
+.DS_Store
+.gitignore
+.clawhubignore

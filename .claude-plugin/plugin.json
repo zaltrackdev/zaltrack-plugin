@@ -1,7 +1,7 @@
 {
   "name": "zaltrack",
   "version": "1.0.0",
-  "description": "Track Zalando prices from Claude: search Zalando, add items to your ZalTrack watchlist, read their price history and get alerted when a price drops, reaches your target or an item is back in stock.",
+  "description": "Track Zalando prices: search Zalando, add items to your ZalTrack watchlist, read their price history and get alerted when a price drops, reaches your target or an item is back in stock.",
   "author": {
     "name": "ZalTrack",
     "email": "contact@zaltrack.dev",
